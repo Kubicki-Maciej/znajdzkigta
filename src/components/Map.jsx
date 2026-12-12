@@ -1,51 +1,24 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import points from "../data/points.json";
 import "./Map.css";
 
-export default function Map() {
-    // Wczytywanie odwiedzonych punktów z localStorage
-    const [visited, setVisited] = useState(() => {
-        try {
-            const saved = localStorage.getItem("visitedPoints");
-            return saved ? JSON.parse(saved) : [];
-        } catch {
-            return [];
-        }
-    });
-
+export default function Map({ visited, toggleVisited }) {
     const [selectedPoint, setSelectedPoint] = useState(null);
-
-    // Zapisywanie odwiedzonych punktów
-    useEffect(() => {
-        localStorage.setItem(
-            "visitedPoints",
-            JSON.stringify(visited)
-        );
-    }, [visited]);
-
-    // Oznaczanie punktu jako odwiedzonego
-    const toggleVisited = (name) => {
-        setVisited(prev =>
-            prev.includes(name)
-                ? prev.filter(item => item !== name)
-                : [...prev, name]
-        );
-    };
 
     return (
         <div className="map-container">
 
             <div className="map-content">
 
-                {/* Obraz mapy */}
                 <img
-                    src={`${process.env.PUBLIC_URL}/map.png`}
-                    className="map-image"
-                    alt="Mapa"
+                src={`${process.env.PUBLIC_URL}/map.png`}
+                className="map-image"
+                alt="Mapa GTA"
+                onLoad={() => console.log("Mapa załadowana poprawnie")}
+                onError={() => console.error("BŁĄD ŁADOWANIA MAPY")}
                 />
 
-                {/* Punkty na mapie */}
                 {points.map((point, index) => {
                     const isVisited = visited.includes(point.name);
 
@@ -67,22 +40,14 @@ export default function Map() {
 
             </div>
 
-            {/* Statystyki */}
             <div className="map-stats">
                 <span>
-                    Odwiedzone: {visited.length} / {points.length}
-                </span>
-
-                <span>
-                    {points.length > 0
-                        ? Math.round(visited.filter(name =>
-                            points.some(point => point.name === name)
-                        ).length / points.length * 100)
-                        : 0}%
+                    Odwiedzone: {points.filter(p =>
+                        visited.includes(p.name)
+                    ).length} / {points.length}
                 </span>
             </div>
 
-            {/* MODAL */}
             {selectedPoint && (
                 <div
                     className="modal-overlay"
@@ -90,10 +55,9 @@ export default function Map() {
                 >
                     <div
                         className="modal"
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={e => e.stopPropagation()}
                     >
 
-                        {/* Zamknięcie */}
                         <button
                             className="modal-close"
                             onClick={() => setSelectedPoint(null)}
@@ -101,45 +65,25 @@ export default function Map() {
                             ×
                         </button>
 
-                        {/* Nazwa */}
                         <h2>{selectedPoint.name}</h2>
 
-                        {/* Zdjęcie */}
                         <img
-                            src={`${process.env.PUBLIC_URL}/images/${selectedPoint.name}`}
-                            alt={selectedPoint.name}
-                            className="modal-image"
-                            onError={(e) => {
-                                e.currentTarget.style.display = "none";
-                            }}
-                        />
+    src={`${process.env.PUBLIC_URL}/images/${selectedPoint.name}`}
+    alt={selectedPoint.name}
+    className="modal-image"
+    onError={(e) => {
+        console.error("Nie znaleziono zdjęcia:", selectedPoint.name);
+        e.currentTarget.style.display = "none";
+    }}
+/>
 
-                        {/* Informacje */}
                         <div className="modal-info">
-                            <p>
-                                <strong>X:</strong> {selectedPoint.x}
-                            </p>
-
-                            <p>
-                                <strong>Y:</strong> {selectedPoint.y}
-                            </p>
-
-                            <p>
-                                <strong>Kąt:</strong> {selectedPoint.angle}°
-                            </p>
-
-                            <p>
-                                <strong>Scale:</strong> {selectedPoint.scale}
-                            </p>
-
-                            <p>
-                                <strong>Score:</strong> {
-                                    selectedPoint.score?.toFixed(4)
-                                }
-                            </p>
+                            <p>X: {selectedPoint.x}</p>
+                            <p>Y: {selectedPoint.y}</p>
+                            <p>Lokalizacja: {selectedPoint.location}</p>
+                            <p>Score: {selectedPoint.score?.toFixed(4)}</p>
                         </div>
 
-                        {/* Odwiedzone */}
                         <button
                             className={`visit-button ${
                                 visited.includes(selectedPoint.name)

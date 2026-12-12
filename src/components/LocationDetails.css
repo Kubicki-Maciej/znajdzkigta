@@ -1,0 +1,163 @@
+
+.location-details {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+    box-sizing: border-box;
+    color: white;
+}
+
+.back-button {
+    background: transparent;
+    border: none;
+    color: #60a5fa;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.back-button:hover {
+    color: #93c5fd;
+}
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+.details-header h1 {
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.details-header p {
+    color: #9ca3af;
+    margin: 0;
+}
+
+.details-progress {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.details-progress strong {
+    font-size: 25px;
+    color: #60a5fa;
+}
+
+.details-progress span {
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+.details-progress-background {
+    height: 10px;
+    background: #374151;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.details-progress-fill {
+    height: 100%;
+    background: #22c55e;
+    transition: width 0.3s;
+}
+
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.place-card {
+    background: #1e293b;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.place-card:hover {
+    border-color: #64748b;
+}
+
+.place-card.place-visited {
+    border-color: #16a34a;
+}
+
+.place-image {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    display: block;
+    background: #0f172a;
+}
+
+.place-info {
+    padding: 15px;
+}
+
+.place-name {
+    display: block;
+    color: white;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    margin-bottom: 15px;
+}
+
+.place-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.place-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: #22c55e;
+    cursor: pointer;
+}
+
+.place-metadata {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: #172033;
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.empty-location {
+    padding: 50px 20px;
+    text-align: center;
+    background: #1e293b;
+    border-radius: 12px;
+    color: #9ca3af;
+}
+
+.empty-location h3 {
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .location-details {
+        padding: 15px;
+    }
+
+    .details-header h1 {
+        font-size: 23px;
+    }
+
+    .places-grid {
+        grid-template-columns: 1fr;
+    }
+}
