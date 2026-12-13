@@ -66,16 +66,22 @@ export default function Map({ visited, toggleVisited }) {
                         </button>
 
                         <h2>{selectedPoint.name}</h2>
-
                         <img
-    src={`${process.env.PUBLIC_URL}/images/${selectedPoint.name}`}
-    alt={selectedPoint.name}
-    className="modal-image"
-    onError={(e) => {
-        console.error("Nie znaleziono zdjęcia:", selectedPoint.name);
-        e.currentTarget.style.display = "none";
-    }}
-/>
+                            src={`${process.env.PUBLIC_URL}/images/${selectedPoint.name}`}
+                            alt={selectedPoint.name}
+                            className="modal-image"
+                            onClick={() => console.log(selectedPoint.name)}
+                            onError={(e) => {
+                                const img = e.currentTarget;
+                                if (img.src.endsWith(".png")) {
+                                    img.src = img.src.replace(".png", ".jpg");
+                                    console.log("Próba załadowania JPG:", selectedPoint.name);
+                                } else {
+                                    console.error("Nie znaleziono zdjęcia:", selectedPoint.name);
+                                    img.style.display = "none";
+                                }
+                            }}
+                        />
 
                         <div className="modal-info">
                             <p>X: {selectedPoint.x}</p>
