@@ -1,6 +1,8 @@
 
 import React from "react";
 import "./Navbar.css";
+import IncorrectPoints from "./IncorrectPoints/IncorrectPoints";
+import MapStats from "./MapStats";
 
 export default function Navbar({ activeTab, setActiveTab }) {
     return (
@@ -8,6 +10,10 @@ export default function Navbar({ activeTab, setActiveTab }) {
 
             <div className="navbar-brand">
                 <span className="navbar-logo">4LifeMap</span>
+                
+            </div>
+            <div className="navbar-links">
+                <MapStats/>
             </div>
 
             <div className="navbar-links">
@@ -25,7 +31,10 @@ export default function Navbar({ activeTab, setActiveTab }) {
                 >
                     📍 Lokalizacje
                 </button>
+                <IncorrectPoints/>
 
+                
+                
             </div>
 
         </nav>

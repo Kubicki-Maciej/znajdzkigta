@@ -147,3 +147,33 @@
         padding: 15px;
     }
 }
+
+
+.incorrect-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #e67e22;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.incorrect-button:hover {
+    background: #d35400;
+}
+
+.incorrect-button.incorrect-active {
+    background: #27ae60;
+}
+
+/* Oznaczenie błędnych punktów na mapie */
+
+.map-point.incorrect {
+    background: #e74c3c;
+    border: 2px solid white;
+}
+

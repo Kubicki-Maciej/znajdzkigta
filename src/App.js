@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Map from "./components/Map";
 import Locations from "./components/Locations";
+import IncorrectPoints from "./components/IncorrectPoints/IncorrectPoints";
 
 import "./App.css";
 
@@ -60,7 +61,6 @@ function App() {
                         toggleVisited={toggleVisited}
                     />
                 )}
-
             </main>
 
         </div>
