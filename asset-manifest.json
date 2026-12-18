@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/znajdzkigta/static/css/main.852e8f51.css",
-    "main.js": "/znajdzkigta/static/js/main.80f01a07.js",
+    "main.css": "/znajdzkigta/static/css/main.30a68fdc.css",
+    "main.js": "/znajdzkigta/static/js/main.326d2bc0.js",
     "static/js/453.cda75652.chunk.js": "/znajdzkigta/static/js/453.cda75652.chunk.js",
     "index.html": "/znajdzkigta/index.html",
-    "main.852e8f51.css.map": "/znajdzkigta/static/css/main.852e8f51.css.map",
-    "main.80f01a07.js.map": "/znajdzkigta/static/js/main.80f01a07.js.map",
+    "main.30a68fdc.css.map": "/znajdzkigta/static/css/main.30a68fdc.css.map",
+    "main.326d2bc0.js.map": "/znajdzkigta/static/js/main.326d2bc0.js.map",
     "453.cda75652.chunk.js.map": "/znajdzkigta/static/js/453.cda75652.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.852e8f51.css",
-    "static/js/main.80f01a07.js"
+    "static/css/main.30a68fdc.css",
+    "static/js/main.326d2bc0.js"
   ]
 }
