@@ -81,7 +81,7 @@ export default function Locations({ visited, toggleVisited }) {
 
                 {filteredLocations.map(location => {
                     const progress = getProgress(location);
-
+                    
                     return (
                         <button
                             key={location}

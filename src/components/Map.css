@@ -5,31 +5,119 @@
     margin: auto;
 }
 
-.map-content {
+/* PANEL STEROWANIA */
+
+.map-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.map-point-controls,
+.map-zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.map-toolbar button {
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    background: #334155;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.map-toolbar button:hover:not(:disabled) {
+    background: #475569;
+}
+
+.map-toolbar button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.map-zoom-value {
+    min-width: 48px;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* OBSZAR MAPY */
+
+.map-viewport {
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
     overflow: hidden;
+    background: #111;
+    border-radius: 8px;
+
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
 }
+
+.map-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+/* MAPA + PUNKTY */
+
+.map-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    transform-origin: center center;
+    transition: transform 120ms ease-out;
+
+    will-change: transform;
+    pointer-events: none;
+}
+
+.map-viewport.is-dragging .map-content {
+    transition: none;
+}
+
+/* OBRAZ MAPY */
 
 .map-image {
     width: 100%;
     height: 100%;
     display: block;
     object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
 }
+
+/* PUNKTY */
 
 .map-point {
     position: absolute;
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: #ef4444;
-    border: 2px solid white;
+    border: 1px solid white;
     transform: translate(-50%, -50%);
     cursor: pointer;
     padding: 0;
     z-index: 2;
+
+    pointer-events: auto;
+
     transition: transform 0.15s;
 }
 
@@ -41,12 +129,21 @@
     background: #22c55e;
 }
 
+.map-point.incorrect {
+    background: #e74c3c;
+    border: 2px solid white;
+}
+
+/* STATYSTYKI */
+
 .map-stats {
     padding: 15px;
     color: white;
     font-size: 18px;
     font-weight: bold;
 }
+
+/* MODAL */
 
 .modal-overlay {
     position: fixed;
@@ -80,6 +177,7 @@
         opacity: 0;
         transform: scale(0.9);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -137,17 +235,7 @@
     background: #16a34a;
 }
 
-@media (max-width: 600px) {
-    .map-point {
-        width: 10px;
-        height: 10px;
-    }
-
-    .modal {
-        padding: 15px;
-    }
-}
-
+/* BŁĘDNE PUNKTY */
 
 .incorrect-button {
     width: 100%;
@@ -170,10 +258,23 @@
     background: #27ae60;
 }
 
-/* Oznaczenie błędnych punktów na mapie */
+/* RESPONSYWNOŚĆ */
 
-.map-point.incorrect {
-    background: #e74c3c;
-    border: 2px solid white;
+@media (max-width: 600px) {
+    .map-toolbar {
+        align-items: stretch;
+    }
+
+    .map-point-controls,
+    .map-zoom-controls {
+        flex-wrap: wrap;
+    }
+
+    .map-toolbar button {
+        padding: 8px 11px;
+    }
+
+    .modal {
+        padding: 15px;
+    }
 }
-

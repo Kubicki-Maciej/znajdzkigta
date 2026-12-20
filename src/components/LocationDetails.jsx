@@ -69,7 +69,7 @@ export default function LocationDetails({
                                     isVisited ? "place-visited" : ""
                                 }`}
                             >
-
+{/* 
                                 <img
     src={`${process.env.PUBLIC_URL}/images/${point.name}`}
     alt={point.name}
@@ -79,7 +79,21 @@ export default function LocationDetails({
         console.error("Nie znaleziono zdjęcia:", point.name);
         e.currentTarget.style.display = "none";
     }}
-/>
+/> */}
+<img
+                            src={`${process.env.PUBLIC_URL}/images/${point.name}`}
+                            alt={point.name}
+                            className="modal-image"
+                            onError={(e) => {
+                                const img = e.currentTarget;
+
+                                if (img.src.endsWith(".png")) {
+                                    img.src = img.src.replace(".png", ".jpg");
+                                } else {
+                                    img.style.display = "none";
+                                }
+                            }}
+                        />
 
                                 <div className="place-info">
 
